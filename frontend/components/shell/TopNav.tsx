@@ -1,12 +1,15 @@
 import Link from "next/link";
 import type { RunState } from "@/lib/state/runState";
-import { isRunActive } from "@/lib/state/runState";
+import { canShowNewRun } from "@/lib/state/runState";
 import { StageIndicator } from "./StageIndicator";
 import { FixtureBadge } from "@/components/shared/FixtureBadge";
 import { UsdcValue } from "@/components/shared/MonoValue";
 
 export function TopNav({ runState }: { runState: RunState }) {
-  const showNewRun = !isRunActive(runState.status);
+  // Allowlist (idle | completed), not a denylist of `isRunActive` — see
+  // canShowNewRun's doc comment. Hidden for pending, running, failed, and
+  // recovery_required.
+  const showNewRun = canShowNewRun(runState.status);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-outline-variant bg-background">

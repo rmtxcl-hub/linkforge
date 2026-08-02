@@ -3,7 +3,21 @@ import { UsdcValue } from "@/components/shared/MonoValue";
 
 // Internal scroll when items exceed the panel, per the responsive contract —
 // this panel never grows the page past its own bounds.
-export function BomTable({ bom }: { bom: BillOfMaterials }) {
+//
+// bom is optional: it is genuinely absent until the backend compiles one,
+// which is not itself a failure — the empty state below says so neutrally
+// and never claims a failure unless the run's own status does.
+export function BomTable({ bom }: { bom: BillOfMaterials | undefined }) {
+  if (!bom) {
+    return (
+      <section className="flex w-full min-w-0 flex-col rounded-xl border border-outline-variant bg-surface-container-low p-lg">
+        <span className="text-label-caps uppercase tracking-widest text-outline">Final BOM</span>
+        <h2 className="mt-1 text-headline-md text-on-background">Bill of Materials</h2>
+        <p className="mt-md text-body-sm text-outline">BOM not available yet.</p>
+      </section>
+    );
+  }
+
   return (
     <section className="flex w-full min-w-0 flex-col rounded-xl border border-outline-variant bg-surface-container-low">
       <div className="border-b border-outline-variant p-lg">

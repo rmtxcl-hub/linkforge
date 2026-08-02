@@ -30,7 +30,19 @@ npm run lint
 ```
 
 `npm run dev` redirects `/` to `/run/design-fixture` (the one fixture run
-that exists in Phase 1).
+that exists in Phase 1) — but that route only renders when the server-only
+`ENABLE_DESIGN_FIXTURES=true` env var is set (hardening pass; see
+`TESTING.md`). Without it, `/run/design-fixture` returns `notFound()` —
+this is deliberate, not a bug: it's what keeps fixture content from ever
+reaching a real deployment by accident. For local dev:
+
+```powershell
+$env:ENABLE_DESIGN_FIXTURES = 'true'
+npm run dev
+```
+
+See `TESTING.md` for the full Playwright regression suite (lint/build/e2e
+commands, the five-viewport matrix, and the production isolation check).
 
 ## Inspecting all five states
 
@@ -82,14 +94,10 @@ Tailwind v4 `@theme` block. Do not source values from
 `references/stitch/**/code.html` or the stale nested
 `references/stitch/linkforge_structural_minimalist/DESIGN.md` instead.
 
-## Known limitation from this pass
+## Responsive verification
 
-Responsive behavior was implemented mobile-first per the DESIGN.md contract
-(fluid width, `min-width: 0` on flex/grid children, no fixed pixel frames,
-internal-only horizontal scroll on rails) and was live-verified at one
-real browser width (~1100px, confirmed no page-level horizontal scroll) plus
-a full breakpoint code review. Live screenshot verification at the full
-360/390/768/1024/1280/1440/1920 matrix was not completed in this session —
-the browser automation tool's window-resize did not take effect in this
-Windows/real-Chrome setup. Recommend a follow-up visual pass with real
-device-width emulation before shipping Phase 1.
+Responsive behavior (fluid width, `min-width: 0` on flex/grid children, no
+fixed pixel frames, internal-only horizontal scroll on rails) was manually
+verified at 390×844, 390×667, 768×1024, 1100×800, and 1440×900 in a real
+browser, and is now regression-tested automatically by the Playwright
+suite at those same five viewports — see `TESTING.md`.

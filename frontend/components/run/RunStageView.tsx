@@ -28,7 +28,7 @@ export function RunStageView({ runState }: { runState: RunState }) {
       <div className="grid w-full min-w-0 grid-cols-1 gap-gutter lg:grid-cols-[1fr_400px] lg:items-start">
         <div className="flex min-w-0 flex-col gap-lg">
           <TopologyPanel nodes={runState.topology} />
-          {runState.bom && <BomTable bom={runState.bom} />}
+          <BomTable bom={runState.bom} />
         </div>
         <div className="flex min-w-0 flex-col gap-lg">
           {runState.receipt && <ReceiptCard receipt={runState.receipt} />}
@@ -46,7 +46,7 @@ export function RunStageView({ runState }: { runState: RunState }) {
           <ActivityLogPanel entries={runState.activityLog} />
         </div>
         <div className="flex min-w-0 flex-col gap-lg">
-          {runState.bom && <BomTable bom={runState.bom} />}
+          <BomTable bom={runState.bom} />
         </div>
       </div>
     );

@@ -24,3 +24,14 @@ export const sharedMandate: SpendingMandate = {
 export const sharedWallet: WalletBalance = {
   available: null,
 };
+
+// Test-only transaction reference for stress/recovery fixtures (hardening
+// pass, requirement A2/B4). Deliberately NOT valid Base58 (contains
+// underscores, which are outside the Base58 alphabet) and carries an
+// unmistakable marker so it can never be mistaken for a real signature —
+// used only to prove the UI never renders verified/confirmed/paid/
+// successful language purely because *some* reference string is present.
+const TEST_ONLY_SIGNATURE_MARKER = "TEST_ONLY_NOT_A_SOLANA_SIGNATURE";
+export const TEST_ONLY_SIGNATURE_REFERENCE = (
+  TEST_ONLY_SIGNATURE_MARKER + "_FIXTURE_DATA_DO_NOT_TREAT_AS_REAL_".repeat(3)
+).slice(0, 88);

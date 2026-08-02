@@ -42,11 +42,21 @@ export function ReceiptCard({ receipt }: { receipt: ReceiptState }) {
       <div className="flex min-w-0 flex-col gap-1">
         <span className="text-body-sm text-outline">Solana signature</span>
         {receipt.solanaSignature ? (
-          <CopyableValue
-            value={receipt.solanaSignature}
-            truncated={truncateId(receipt.solanaSignature)}
-            label="Solana signature"
-          />
+          <>
+            <CopyableValue
+              value={receipt.solanaSignature}
+              truncated={truncateId(receipt.solanaSignature)}
+              label="Solana signature"
+            />
+            {/* Hardening requirement A2: a non-null signature is a
+                transaction reference only. Its presence alone must never
+                read as verified/confirmed/paid/successful/completed —
+                that determination belongs to a separate, not-yet-modeled
+                backend verification field (plan §7). */}
+            <span className="text-[10px] text-outline">
+              Reference only — not a confirmation of settlement
+            </span>
+          </>
         ) : (
           <AwaitingResult />
         )}

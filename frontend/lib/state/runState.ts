@@ -119,3 +119,14 @@ export function canStartRun(status: RunStatus): boolean {
 export function isRunActive(status: RunStatus): boolean {
   return status === "pending" || status === "running";
 }
+
+// New Run visibility (hardening pass): deliberately narrower than
+// `!isRunActive`. Until the backend provides an explicit safe_to_retry
+// field, the safest rule is an allowlist of the two states known not to
+// have money in flight — not a denylist of the states known to be unsafe.
+// `failed` and `recovery_required` are excluded on purpose: a failed or
+// unresolved run may still have funds in an unknown state, and starting a
+// new autonomous spend on top of that is never safe to offer by default.
+export function canShowNewRun(status: RunStatus): boolean {
+  return status === "idle" || status === "completed";
+}

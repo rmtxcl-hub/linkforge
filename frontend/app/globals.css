@@ -141,3 +141,14 @@ body {
   background: var(--color-background);
   color: var(--color-on-background);
 }
+
+/* Visible keyboard focus (hardening requirement A6). No default outline is
+   removed anywhere in this codebase — this only adds a consistent,
+   higher-contrast ring on top of the browser default for every native
+   interactive element (links, buttons, the candidate rail's tabIndex
+   region), without touching non-focus visual identity. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

@@ -55,9 +55,11 @@ export function CandidateCard({ candidate }: { candidate: Candidate }) {
         <CollapsibleEvidence label="Technical evidence">
           <dl className="flex flex-col gap-xs font-mono text-[11px]">
             {evidenceEntries.map(([key, value]) => (
-              <div key={key} className="flex min-w-0 justify-between gap-sm">
+              <div key={key} className="flex min-w-0 flex-wrap justify-between gap-sm">
                 <dt className="shrink-0 text-outline">{key}</dt>
-                <dd className="min-w-0 truncate text-on-surface-variant">{value}</dd>
+                <dd className="min-w-0 text-on-surface-variant [overflow-wrap:anywhere]">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
